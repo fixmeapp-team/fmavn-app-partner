@@ -1,0 +1,44 @@
+name: fmavn_app_partner
+description: "FixMeApp - Partners, the app for repair pros, on iOS, Android and web."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  dio: ^5.12.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  fmavn_api_client:
+    path: packages/fmavn_api_client
+  intl: any
+  material_ui: ^1.1.0
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    # Loaded by lib/app_theme/font_loader.dart, because it is large and few people need it.
+    - assets/fonts/NotoSansJP-Subset.ttf
+    - assets/fonts/BeVietnamPro-OFL.txt
+    - assets/fonts/NotoSansJP-OFL.txt
+  fonts:
+    - family: Be Vietnam Pro
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+          weight: 700

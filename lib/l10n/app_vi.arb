@@ -1,0 +1,6 @@
+{
+  "@@locale": "vi",
+  "appTitle": "FixMeApp - Partners",
+  "@appTitle": { "description": "Name of the app. The same in every language, so only this file has it." },
+  "homePlaceholder": "Màn hình chính sẽ sớm có mặt."
+}
