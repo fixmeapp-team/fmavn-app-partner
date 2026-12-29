@@ -352,15 +352,29 @@ class _LegalNotice extends StatelessWidget {
   }
 }
 
-class _LanguageButton extends StatelessWidget {
+class _LanguageButton extends StatefulWidget {
   const _LanguageButton(this.languageController);
 
   final LanguageController languageController;
 
   @override
+  State<_LanguageButton> createState() => _LanguageButtonState();
+}
+
+class _LanguageButtonState extends State<_LanguageButton> {
+  final FocusNode _buttonFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _buttonFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return AppButton(
-      onPressed: () => showLanguageSheet(context, languageController),
+      onPressed: () => unawaited(_openList()),
+      focusNode: _buttonFocus,
       textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -371,9 +385,21 @@ class _LanguageButton extends StatelessWidget {
             iconSize: 20,
             iconColor: ColorTokens.of(context).primaryText,
           ),
-          Flexible(child: Text(languageController.currentLanguage.displayName)),
+          Flexible(
+            child: Text(widget.languageController.currentLanguage.displayName),
+          ),
         ],
       ),
     );
+  }
+
+  Future<void> _openList() async {
+    await showLanguageSheet(context, widget.languageController);
+    // Somebody who works with the keyboard goes on where they were. With touch
+    // there is no focus to show.
+    if (mounted &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional) {
+      _buttonFocus.requestFocus();
+    }
   }
 }

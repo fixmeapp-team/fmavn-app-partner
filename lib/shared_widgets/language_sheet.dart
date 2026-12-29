@@ -9,31 +9,53 @@ import '../app_theme/font_loader.dart';
 import '../l10n/generated/app_texts.dart';
 import 'app_button.dart';
 import 'shape_drawing.dart';
+import 'window_layout.dart';
 
-/// Lets the person choose the language of the app.
+/// Lets the person choose the language of the app: from the bottom of a phone,
+/// or in the middle of a wide window.
 Future<void> showLanguageSheet(
   BuildContext context,
   LanguageController languageController,
 ) async {
   // The list shows 日本語 whatever the current language is.
   unawaited(loadJapaneseFont());
-  final chosenLanguage = await showModalBottomSheet<LanguageOption>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: ColorTokens.of(context).pageBackground,
-    barrierColor: ColorTokens.of(context).sheetScrim,
-    barrierLabel: AppTexts.of(context).closeSheet,
-    elevation: 0,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-    ),
-    builder: (_) =>
-        LanguageList(currentLanguage: languageController.currentLanguage),
+  final colorTokens = ColorTokens.of(context);
+  final languageList = LanguageList(
+    currentLanguage: languageController.currentLanguage,
   );
+  final chosenLanguage = isWideWindow(context)
+      ? await showDialog<LanguageOption>(
+          context: context,
+          barrierColor: colorTokens.sheetScrim,
+          barrierLabel: AppTexts.of(context).closeSheet,
+          builder: (_) => Dialog(
+            backgroundColor: colorTokens.pageBackground,
+            elevation: 0,
+            clipBehavior: Clip.antiAlias,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(_sheetRadius),
+            ),
+            child: SizedBox(width: contentColumnWidth, child: languageList),
+          ),
+        )
+      : await showModalBottomSheet<LanguageOption>(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: colorTokens.pageBackground,
+          barrierColor: colorTokens.sheetScrim,
+          barrierLabel: AppTexts.of(context).closeSheet,
+          elevation: 0,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: _sheetRadius),
+          ),
+          builder: (_) => languageList,
+        );
   if (chosenLanguage != null) {
     await languageController.chooseLanguage(chosenLanguage);
   }
 }
+
+const Radius _sheetRadius = Radius.circular(22);
 
 class LanguageList extends StatelessWidget {
   const LanguageList({required this.currentLanguage, super.key});
@@ -45,7 +67,7 @@ class LanguageList extends StatelessWidget {
     final appTexts = AppTexts.of(context);
     final colorTokens = ColorTokens.of(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 14, 12, 34),
+      padding: EdgeInsets.fromLTRB(12, 14, 12, isWideWindow(context) ? 14 : 34),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -32,6 +32,35 @@ void main() {
       await comparePicture('phone_wrong');
     });
 
+    testWidgets('wide window, $themeName', (widgetTester) async {
+      final appRobot = AppRobot(widgetTester);
+      await appRobot.startInBrowser(deviceBrightness: deviceBrightness);
+      await comparePicture('wide_phone_start');
+
+      await appRobot.tapText('VI - Tiếng Việt (Vietnamese)');
+      await comparePicture('wide_language_list');
+      await appRobot.tapLabel('Đóng');
+
+      await appRobot.typeText('0212345678');
+      await appRobot.tapText('Nhận mã đăng nhập');
+      await comparePicture('wide_phone_wrong');
+
+      await appRobot.openCodeStep(resendSeconds: 43);
+      await appRobot.typeText('482');
+      await comparePicture('wide_code_typing');
+
+      appRobot.fakeApi.answerItems = [
+        AppRobot.answerProblem(422, 'invalid_otp'),
+        AppRobot.answerSignedIn(),
+      ];
+      await appRobot.typeText('000000');
+      await comparePicture('wide_code_wrong');
+
+      await appRobot.typeText('048213');
+      await comparePicture('wide_signed_in');
+      await widgetTester.pump(const Duration(seconds: 2));
+    });
+
     testWidgets('code and success, $themeName', (widgetTester) async {
       final appRobot = AppRobot(widgetTester);
       await appRobot.startApp(deviceBrightness: deviceBrightness);

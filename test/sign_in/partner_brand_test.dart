@@ -74,4 +74,48 @@ void main() {
       expectSignedError('Mã chưa đúng. Bạn kiểm tra lại tin nhắn nhé.');
     });
   }
+
+  for (final windowWidth in <double>[320, 390, 1280, 1920]) {
+    testWidgets('centers logo and label together at $windowWidth', (
+      widgetTester,
+    ) async {
+      final appRobot = AppRobot(widgetTester);
+      await appRobot.startInBrowser(windowSize: Size(windowWidth, 900));
+      final logoStart = widgetTester.getTopLeft(find.byType(BrandLogo)).dx;
+      final labelEnd = widgetTester
+          .getTopRight(
+            find
+                .ancestor(
+                  of: find.text('Partners'),
+                  matching: find.byType(Container),
+                )
+                .first,
+          )
+          .dx;
+      expect(logoStart, greaterThanOrEqualTo(0));
+      expect(
+        logoStart,
+        moreOrLessEquals(windowWidth - labelEnd, epsilon: 0.01),
+      );
+    });
+  }
+
+  testWidgets('keeps the error and its sign inside the column', (
+    widgetTester,
+  ) async {
+    final appRobot = AppRobot(widgetTester);
+    await appRobot.startInBrowser();
+    await appRobot.typeText('0212345678');
+    await appRobot.tapText('Nhận mã đăng nhập');
+    final errorBox = widgetTester.getRect(find.byType(ProblemMessage));
+    expect(errorBox.left, greaterThanOrEqualTo((1280 - 342) / 2));
+    expect(errorBox.right, lessThanOrEqualTo((1280 + 342) / 2));
+    expect(
+      find.descendant(
+        of: find.byType(ProblemMessage),
+        matching: find.byType(LineIconView),
+      ),
+      findsOneWidget,
+    );
+  });
 }
