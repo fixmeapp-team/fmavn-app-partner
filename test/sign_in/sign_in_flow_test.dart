@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fmavn_app_partner/app_shell/app_brand.dart';
 import 'package:fmavn_app_partner/app_shell/home_placeholder.dart';
+import 'package:fmavn_app_partner/sign_in/sign_in_topbar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test_support/app_robot.dart';
@@ -480,6 +481,16 @@ void main() {
       expect(widgetTester.takeException(), isNull);
     });
   }
+
+  testWidgets('fills the width with the topbar on both steps', (
+    widgetTester,
+  ) async {
+    final appRobot = AppRobot(widgetTester);
+    await appRobot.startApp();
+    expect(widgetTester.getSize(find.byType(SignInTopbar)).width, 390);
+    await appRobot.openCodeStep();
+    expect(widgetTester.getSize(find.byType(SignInTopbar)).width, 390);
+  });
 
   testWidgets('keeps the button above the keyboard on a small phone', (
     widgetTester,

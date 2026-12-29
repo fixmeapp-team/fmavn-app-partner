@@ -27,7 +27,7 @@ void main() {
       // On the smallest phone, the logo stays clear of the back button.
       expect(
         widgetTester.getTopLeft(find.byType(BrandLogo)).dx,
-        greaterThan(
+        greaterThanOrEqualTo(
           widgetTester
               .getTopRight(
                 find.descendant(

@@ -26,23 +26,32 @@ class SignInTopbar extends StatelessWidget {
         bottom: false,
         child: SizedBox(
           height: barHeight,
+          width: double.infinity,
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 8,
-                children: [
-                  Transform.translate(
-                    offset: const Offset(0, 1),
-                    child: const BrandLogo(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: _buttonSpace),
+                // On the smallest phones, logo and label do not fit next to the
+                // back button in full size.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 8,
+                    children: [
+                      Transform.translate(
+                        offset: const Offset(0, 1),
+                        child: const BrandLogo(),
+                      ),
+                      if (topbarLabel != null) _TopbarLabel(topbarLabel),
+                    ],
                   ),
-                  if (topbarLabel != null) _TopbarLabel(topbarLabel),
-                ],
+                ),
               ),
               if (onBack != null)
                 Positioned(
-                  left: 8,
+                  left: _buttonMargin,
                   child: AppButton(
                     semanticLabel: AppTexts.of(context).backToPhone,
                     onPressed: onBack,
@@ -60,6 +69,9 @@ class SignInTopbar extends StatelessWidget {
       ),
     );
   }
+
+  static const double _buttonMargin = 8;
+  static const double _buttonSpace = _buttonMargin + 44;
 }
 
 class _TopbarLabel extends StatelessWidget {
