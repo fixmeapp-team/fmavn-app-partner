@@ -5,6 +5,7 @@ import '../l10n/generated/app_texts.dart';
 import '../shared_widgets/brand_logo.dart';
 import '../shared_widgets/brand_paths.dart';
 import '../shared_widgets/shape_drawing.dart';
+import '../shared_widgets/window_layout.dart';
 import 'sign_in_motion.dart';
 
 /// Shown for a moment after signing in: the symbol closes with its bar.
@@ -18,7 +19,7 @@ class SuccessStep extends StatelessWidget {
     const symbolBox = Rect.fromLTWH(-103, -21, 206, 168);
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 60),
+        padding: EdgeInsets.fromLTRB(24, 0, 24, isWideWindow(context) ? 0 : 60),
         child: Semantics(
           liveRegion: true,
           child: Column(

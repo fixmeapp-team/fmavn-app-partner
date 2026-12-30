@@ -25,6 +25,10 @@ Given when the app is built, with `--dart-define=NAME=value`:
 | `PRIVACY_URL` | Address of the Privacy Policy | None; the text is then no link |
 | `OTHER_APP_URL` | Address that opens the other app, or its store page | None; the button then does nothing |
 
+## Web
+
+Windows from 600 wide show the login in a centered column of 390, the width of the design. Smaller ones look like a phone (`lib/shared_widgets/window_layout.dart`).
+
 ## Checks
 
 CI runs these on every pull request, and builds the app for web, Android and iOS:

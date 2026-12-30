@@ -6,6 +6,7 @@ import '../l10n/generated/app_texts.dart';
 import '../shared_widgets/app_button.dart';
 import '../shared_widgets/brand_logo.dart';
 import '../shared_widgets/shape_drawing.dart';
+import '../shared_widgets/window_layout.dart';
 
 /// Logo in the centre, with a back button on the code step.
 class SignInTopbar extends StatelessWidget {
@@ -24,46 +25,50 @@ class SignInTopbar extends StatelessWidget {
       color: colorTokens.topbarBackground,
       child: SafeArea(
         bottom: false,
-        child: SizedBox(
-          height: barHeight,
-          width: double.infinity,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: _buttonSpace),
-                // On the smallest phones, logo and label do not fit next to the
-                // back button in full size.
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 8,
-                    children: [
-                      Transform.translate(
-                        offset: const Offset(0, 1),
-                        child: const BrandLogo(),
-                      ),
-                      if (topbarLabel != null) _TopbarLabel(topbarLabel),
-                    ],
-                  ),
-                ),
-              ),
-              if (onBack != null)
-                Positioned(
-                  left: _buttonMargin,
-                  child: AppButton(
-                    semanticLabel: AppTexts.of(context).backToPhone,
-                    onPressed: onBack,
-                    contentPadding: EdgeInsets.zero,
-                    child: LineIconView(
-                      LineIcon.backArrow,
-                      iconSize: 24,
-                      iconColor: colorTokens.primaryText,
+        child: Center(
+          heightFactor: 1,
+          child: SizedBox(
+            height: barHeight,
+            // Keeps the back button next to the content in a wide window.
+            width: isWideWindow(context) ? contentColumnWidth : double.infinity,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: _buttonSpace),
+                  // On the smallest phones, logo and label do not fit next to the
+                  // back button in full size.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 8,
+                      children: [
+                        Transform.translate(
+                          offset: const Offset(0, 1),
+                          child: const BrandLogo(),
+                        ),
+                        if (topbarLabel != null) _TopbarLabel(topbarLabel),
+                      ],
                     ),
                   ),
                 ),
-            ],
+                if (onBack != null)
+                  Positioned(
+                    left: _buttonMargin,
+                    child: AppButton(
+                      semanticLabel: AppTexts.of(context).backToPhone,
+                      onPressed: onBack,
+                      contentPadding: EdgeInsets.zero,
+                      child: LineIconView(
+                        LineIcon.backArrow,
+                        iconSize: 24,
+                        iconColor: colorTokens.primaryText,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

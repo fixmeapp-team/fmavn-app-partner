@@ -32,6 +32,7 @@ class AppRobot {
   AppRobot(this.widgetTester);
 
   static const Size designSize = Size(390, 844);
+  static const Size laptopSize = Size(1280, 800);
   static const double keyboardHeight = 274;
 
   final WidgetTester widgetTester;
@@ -47,13 +48,14 @@ class AppRobot {
     Brightness deviceBrightness = Brightness.light,
     Locale deviceLocale = const Locale('vi'),
     double textScale = 1,
+    double statusBarHeight = 40,
     Map<String, Object> storedSettings = const {},
   }) async {
     final testView = widgetTester.view
       ..devicePixelRatio = 1
       ..physicalSize = screenSize
-      ..padding = const FakeViewPadding(top: 40)
-      ..viewPadding = const FakeViewPadding(top: 40);
+      ..padding = FakeViewPadding(top: statusBarHeight)
+      ..viewPadding = FakeViewPadding(top: statusBarHeight);
     addTearDown(testView.reset);
     final testDispatcher = widgetTester.platformDispatcher
       ..platformBrightnessTestValue = deviceBrightness
@@ -89,6 +91,25 @@ class AppRobot {
     );
     // The HTTP client works with timers, which only run with the test's clock.
     unawaited(sessionController.restoreSession());
+    await settleScreen();
+  }
+
+  /// Opens the app in a browser window, where there is no status bar.
+  Future<void> startInBrowser({
+    Size windowSize = laptopSize,
+    Brightness deviceBrightness = Brightness.light,
+    Locale deviceLocale = const Locale('vi'),
+    double textScale = 1,
+  }) => startApp(
+    screenSize: windowSize,
+    deviceBrightness: deviceBrightness,
+    deviceLocale: deviceLocale,
+    textScale: textScale,
+    statusBarHeight: 0,
+  );
+
+  Future<void> resizeWindow(Size windowSize) async {
+    widgetTester.view.physicalSize = windowSize;
     await settleScreen();
   }
 

@@ -2,10 +2,12 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../shared_widgets/window_layout.dart';
 import 'roof_drawing.dart';
 import 'sign_in_motion.dart';
 
-/// Places a step under the roof. When the on-screen keyboard opens, everything
+/// Places a step under the roof: over the whole screen of a phone, or in a
+/// centered column in a wide window. When the on-screen keyboard opens, everything
 /// moves up, so that the field and the button stay visible.
 class StepLayout extends StatelessWidget {
   const StepLayout({
@@ -21,7 +23,8 @@ class StepLayout extends StatelessWidget {
   final bool isKeyboardOpen;
   final Widget stepContent;
 
-  /// Sits at the bottom of the screen, or below the content when that is long.
+  /// Sits at the bottom of the screen, or below the content when that is long or
+  /// the window is wide.
   final Widget? bottomContent;
 
   @override
@@ -31,56 +34,70 @@ class StepLayout extends StatelessWidget {
       context,
       const Duration(milliseconds: 420),
     );
-    return ClipRect(
-      child: LayoutBuilder(
-        builder: (context, visibleArea) => SingleChildScrollView(
+    final isWide = isWideWindow(context);
+    // The same widgets for both layouts, so that the field keeps its focus when
+    // the window changes size.
+    return LayoutBuilder(
+      builder: (context, visibleArea) {
+        final columnWidth = isWide ? contentColumnWidth : visibleArea.maxWidth;
+        return SingleChildScrollView(
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: visibleArea.maxHeight),
-            child: Stack(
-              fit: StackFit.passthrough,
-              clipBehavior: Clip.none,
-              children: [
-                AnimatedPositioned(
-                  duration: motionDuration,
-                  curve: signInCurve,
-                  top: _roofTop + contentShift,
-                  left:
-                      (visibleArea.maxWidth - RoofDrawing.drawingSize.width) /
-                      2,
-                  child: const RoofDrawing(),
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AnimatedPadding(
-                      duration: motionDuration,
-                      curve: signInCurve,
-                      padding: EdgeInsets.only(
-                        top: contentTop + contentShift,
-                        left: _sidePadding,
-                        right: _sidePadding,
-                        bottom: 8,
+            child: Center(
+              child: ClipRect(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: columnWidth,
+                    maxWidth: columnWidth,
+                    // On a phone, the last link is at the bottom of the screen.
+                    minHeight: isWide ? 0 : visibleArea.maxHeight,
+                  ),
+                  child: Stack(
+                    fit: StackFit.passthrough,
+                    clipBehavior: Clip.none,
+                    children: [
+                      AnimatedPositioned(
+                        duration: motionDuration,
+                        curve: signInCurve,
+                        top: _roofTop + contentShift,
+                        left: (columnWidth - RoofDrawing.drawingSize.width) / 2,
+                        child: const RoofDrawing(),
                       ),
-                      child: stepContent,
-                    ),
-                    if (bottomContent case final bottomContent?)
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          _sidePadding,
-                          0,
-                          _sidePadding,
-                          max(24, MediaQuery.paddingOf(context).bottom),
-                        ),
-                        child: bottomContent,
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          AnimatedPadding(
+                            duration: motionDuration,
+                            curve: signInCurve,
+                            padding: EdgeInsets.only(
+                              top: contentTop + contentShift,
+                              left: _sidePadding,
+                              right: _sidePadding,
+                              bottom: 8,
+                            ),
+                            child: stepContent,
+                          ),
+                          if (bottomContent case final bottomContent?)
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                _sidePadding,
+                                0,
+                                _sidePadding,
+                                max(24, MediaQuery.paddingOf(context).bottom),
+                              ),
+                              child: bottomContent,
+                            ),
+                        ],
                       ),
-                  ],
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
