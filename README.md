@@ -27,7 +27,7 @@ Given when the app is built, with `--dart-define=NAME=value`:
 
 ## Checks
 
-CI runs these on every pull request, and builds the app for web, Android and iOS:
+CI runs these on every pull request, and builds the app for web and Android. The iPhone build is optional: start it by hand on the Actions page with `ios-build`, **Run workflow**.
 
 ```sh
 dart format $(git ls-files 'lib/*.dart' 'test/*.dart')
