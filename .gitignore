@@ -73,3 +73,10 @@ junit*.xml
 # Misc
 tmp/
 temp/
+
+# Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+*.iml
+lib/l10n/generated/
+test/**/failures/

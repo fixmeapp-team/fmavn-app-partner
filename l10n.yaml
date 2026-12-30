@@ -1,0 +1,7 @@
+# `vi` is the template, so a text missing in another language falls back to `vi` (ADR 0012).
+arb-dir: lib/l10n
+template-arb-file: app_vi.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_texts.dart
+output-class: AppTexts
+nullable-getter: false
