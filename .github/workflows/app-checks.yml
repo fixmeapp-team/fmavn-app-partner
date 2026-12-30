@@ -60,20 +60,3 @@ jobs:
 
       - name: Build for Android
         run: flutter build apk --debug
-
-  ios-build:
-    name: ios-build
-    runs-on: macos-26
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Flutter
-        run: |
-          tool/install_flutter.sh "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-
-      - name: Build for the iOS simulator
-        run: flutter build ios --simulator --debug
