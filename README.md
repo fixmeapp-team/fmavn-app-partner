@@ -9,7 +9,8 @@
 3. Start the app:
 
 ```sh
-flutter run                                                    # iOS simulator or browser
+flutter run                                                    # iOS simulator
+flutter run -d chrome --web-port=8101                          # browser; the API allows this port (WEB_ORIGINS)
 flutter run --dart-define=API_ORIGIN=http://10.0.2.2:8080      # Android emulator
 ```
 
@@ -20,6 +21,9 @@ Given when the app is built, with `--dart-define=NAME=value`:
 | Name | Meaning | Default |
 |---|---|---|
 | `API_ORIGIN` | Scheme, host and port of the API | `http://localhost:8080` |
+| `TERMS_URL` | Address of the Terms of Use | None; the text is then no link |
+| `PRIVACY_URL` | Address of the Privacy Policy | None; the text is then no link |
+| `OTHER_APP_URL` | Address that opens the other app, or its store page | None; the button then does nothing |
 
 ## Checks
 
@@ -31,6 +35,8 @@ flutter analyze
 flutter test
 ```
 
+`test/sign_in/goldens` has one picture per state of the login design. After a wanted change, run `flutter test --update-goldens` on Linux and look at every changed picture; other systems draw text a little differently.
+
 ## Where things are
 
 | Folder | Content |
@@ -39,6 +45,9 @@ flutter test
 | `lib/app_theme` | Colours of the design in light and dark, and the fonts |
 | `lib/app_language` | Language choice: Vietnamese, English, Japanese |
 | `lib/l10n` | Every text of the app. `app_vi.arb` is the template; a text missing elsewhere falls back to Vietnamese |
+| `lib/sign_in` | Login: phone number, SMS code, success |
+| `lib/user_session` | Restores the session when the app starts, and stores the refresh token: Keychain on iOS, encrypted with a Keystore key on Android, local storage of the browser on web |
+| `lib/shared_widgets` | Logo, icons, button and language list |
 | `lib/api_access` | Creates the API client |
 | `packages/fmavn_api_client` | Generated from a released contract. Never edit it; run `tool/generate_api_client.sh` |
 | `assets/fonts` | Be Vietnam Pro, and Noto Sans JP cut down to the characters of JIS X 0208. Both have the SIL Open Font License |

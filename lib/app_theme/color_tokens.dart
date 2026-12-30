@@ -20,6 +20,8 @@ class ColorTokens extends ThemeExtension<ColorTokens> {
     required this.sheetScrim,
     required this.leftRoof,
     required this.rightRoof,
+    required this.labelBackground,
+    required this.labelText,
   });
 
   final Color pageBackground;
@@ -44,6 +46,10 @@ class ColorTokens extends ThemeExtension<ColorTokens> {
   /// The two sides of the roof drawing behind the sign-in screens.
   final Color leftRoof;
   final Color rightRoof;
+
+  /// The label next to the logo, in the app that has one.
+  final Color labelBackground;
+  final Color labelText;
 
   static ColorTokens of(BuildContext context) =>
       Theme.of(context).extension<ColorTokens>()!;
@@ -74,6 +80,8 @@ class ColorTokens extends ThemeExtension<ColorTokens> {
       sheetScrim: mixColors(sheetScrim, other.sheetScrim),
       leftRoof: mixColors(leftRoof, other.leftRoof),
       rightRoof: mixColors(rightRoof, other.rightRoof),
+      labelBackground: mixColors(labelBackground, other.labelBackground),
+      labelText: mixColors(labelText, other.labelText),
     );
   }
 }

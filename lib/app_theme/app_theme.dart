@@ -9,6 +9,11 @@ ThemeData buildAppTheme(ColorTokens colorTokens, Brightness themeBrightness) {
     brightness: themeBrightness,
     fontFamily: 'Be Vietnam Pro',
     fontFamilyFallback: const [japaneseFontFamily],
+    // Material spreads its letters; the design does not.
+    textTheme: const TextTheme(
+      bodyLarge: TextStyle(letterSpacing: 0),
+      bodyMedium: TextStyle(letterSpacing: 0),
+    ),
     scaffoldBackgroundColor: colorTokens.pageBackground,
     colorScheme:
         ColorScheme.fromSeed(
@@ -22,9 +27,9 @@ ThemeData buildAppTheme(ColorTokens colorTokens, Brightness themeBrightness) {
           error: colorTokens.errorText,
         ),
     textSelectionTheme: TextSelectionThemeData(
-      cursorColor: colorTokens.focusRing,
-      selectionColor: colorTokens.focusRing.withValues(alpha: 0.3),
-      selectionHandleColor: colorTokens.focusRing,
+      cursorColor: colorTokens.focusBorder,
+      selectionColor: colorTokens.focusBorder.withValues(alpha: 0.3),
+      selectionHandleColor: colorTokens.focusBorder,
     ),
     extensions: [colorTokens],
   );

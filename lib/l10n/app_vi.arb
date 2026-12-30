@@ -1,6 +1,62 @@
 {
   "@@locale": "vi",
   "appTitle": "FixMeApp - Partners",
-  "@appTitle": { "description": "Name of the app. The same in every language, so only this file has it." },
-  "homePlaceholder": "Màn hình chính sẽ sớm có mặt."
+  "@appTitle": {
+    "description": "Name of the app. The same in every language, so only this file has it."
+  },
+  "homePlaceholder": "Màn hình chính sẽ sớm có mặt.",
+  "loginTitle": "Đăng nhập",
+  "audienceText": "Ứng dụng dành cho thợ\nnhận việc sửa chữa",
+  "phoneLabel": "Số điện thoại",
+  "clearPhone": "Xóa số điện thoại",
+  "countryLabel": "Mã quốc gia: Việt Nam +84",
+  "phoneHelp": "Nhập số di động, có hay không có số 0 ở đầu đều được. Mã đăng nhập sẽ được gửi qua SMS tới số này.",
+  "requestCode": "Nhận mã đăng nhập",
+  "sendingCode": "Đang gửi mã…",
+  "legalStart": "Khi tiếp tục, bạn đồng ý với ",
+  "termsLink": "Điều khoản sử dụng",
+  "legalMiddle": " và ",
+  "privacyLink": "Chính sách bảo mật",
+  "legalEnd": "",
+  "otherAppQuestion": "Bạn cần tìm thợ?",
+  "otherAppLink": "Mở FixMeApp",
+  "codeTitle": "Nhập mã xác nhận",
+  "codeSentTo": "Mã gồm 6 số đã gửi qua SMS tới",
+  "codeHelp": "Nhập đủ 6 số trong tin nhắn SMS\nđể xác nhận đây là số của bạn.",
+  "checkingCode": "Đang kiểm tra mã…",
+  "resendCode": "Gửi lại mã",
+  "resendCountdown": "Gửi lại mã sau {waitTime}",
+  "@resendCountdown": {
+    "placeholders": {
+      "waitTime": {
+        "type": "String",
+        "example": "0:42"
+      }
+    }
+  },
+  "backToPhone": "Quay lại để đổi số điện thoại",
+  "signedInTitle": "Đăng nhập thành công",
+  "openingHome": "Đang mở trang chủ…",
+  "chooseLanguage": "Chọn ngôn ngữ",
+  "closeSheet": "Đóng",
+  "tryAgain": "Thử lại",
+  "sendNewCode": "Gửi mã mới",
+  "problemPhoneTooShort": "Số điện thoại chưa đủ chữ số.",
+  "problemPhoneStart": "Số di động bắt đầu bằng 3, 5, 7, 8 hoặc 9.",
+  "problemPhoneStartAfterZero": "Số di động bắt đầu bằng 03, 05, 07, 08 hoặc 09.",
+  "problemPhoneRefused": "Số điện thoại không hợp lệ. Bạn kiểm tra lại nhé.",
+  "problemWrongCode": "Mã chưa đúng. Bạn kiểm tra lại tin nhắn nhé.",
+  "problemCodeExpired": "Mã đã hết hạn. Bạn hãy yêu cầu mã mới.",
+  "problemTooManyWrongCodes": "Bạn đã nhập sai quá nhiều lần. Hãy yêu cầu mã mới.",
+  "problemTooManyRequests": "Bạn đã thử quá nhiều lần. Hãy thử lại sau {waitTime}.",
+  "@problemTooManyRequests": {
+    "placeholders": {
+      "waitTime": {
+        "type": "String",
+        "example": "0:42"
+      }
+    }
+  },
+  "problemAccountDisabled": "Tài khoản này không thể đăng nhập. Bạn hãy liên hệ bộ phận hỗ trợ.",
+  "problemConnectionLost": "Không kết nối được. Bạn kiểm tra mạng rồi thử lại nhé."
 }
